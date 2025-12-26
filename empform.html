@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Manager</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a7cff, #7f5acb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1400px;
+        }
+
+        /* MAIN CARD */
+        form {
+            width: 590px;
+            padding: 26px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(16px);
+            border-radius: 22px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+            transform-style: preserve-3d;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotateX(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotateX(2deg);
+            }
+
+            100% {
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        /* TITLE */
+        h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* INPUTS */
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 14px;
+            border: none;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.35s;
+        }
+
+        input::placeholder {
+            color: #eee;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+            transform: translateZ(6px);
+        }
+
+        /* BUTTON */
+        button {
+
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #00eaff, #4facfe);
+            cursor: pointer;
+            transition: 0.35s;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 255, 255, 0.7);
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        td {
+            background: rgba(255, 255, 255, 0.22);
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px;
+            word-break: break-word;
+        }
+
+        tr:hover td {
+            background: rgba(0, 255, 255, 0.28);
+            transform: scale(1.02);
+            transition: 0.3s;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 420px) {
+            form {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="empForm">
+        <h2>Employee Manager</h2>
+
+        <input type="text" id="empName" placeholder="Enter employee name">
+        <input type="email" id="empEmail" placeholder="Enter employee email">
+        <input type="text" id="empSal" placeholder="Enter employee salary">
+
+        <button id="addEmpBtn">Add Employee</button>
+        <button id="editEmpBtn" style="display: none;">Edit Employee</button>
+
+    </form>
+    <table id="tTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Salary</th>
+                <th>operations</th>
+            </tr>
+        </thead>
+        <tbody id="tBody">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+    <script src="{% static 'empform.js' %}"></script>
+</body>
+
+</html>
